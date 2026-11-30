@@ -1,0 +1,177 @@
+@import 'tailwindcss' source('../');
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+body {
+  @apply m-0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/*
+ * Brand palette (light-only by design).
+ * Raw brand tokens first, then semantic tokens that components consume.
+ */
+:root {
+  /* Brand palette */
+  --ivory: #f8f3ed;
+  --cream: #f0e5dd;
+  --burgundy: #762638;
+  --burgundy-deep: #541a2a;
+  --rose: #c58d91;
+  --champagne: #c5a77d;
+  --ink: #282321;
+
+  /* Derived neutrals for hairlines and supporting text (kept warm to match the palette) */
+  --taupe: #6b5e57;
+  --line: #e4d7ca;
+  --line-strong: #d6c4b4;
+
+  /* Typography */
+  --font-body:
+    'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
+    sans-serif;
+  --font-heading:
+    'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia,
+    serif;
+  --font-display: var(--font-heading);
+
+  /* Layout */
+  --content-width: 76rem;
+  --reading-width: 42rem;
+
+  /* Semantic tokens */
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--ivory);
+  --card-foreground: var(--ink);
+  --popover: var(--ivory);
+  --popover-foreground: var(--ink);
+  --primary: var(--burgundy);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--cream);
+  --secondary-foreground: var(--burgundy-deep);
+  --muted: var(--cream);
+  --muted-foreground: var(--taupe);
+  --accent: var(--cream);
+  --accent-foreground: var(--burgundy-deep);
+  --destructive: #9e2a2b;
+  --destructive-foreground: var(--ivory);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--burgundy);
+  --chart-1: var(--burgundy);
+  --chart-2: var(--rose);
+  --chart-3: var(--champagne);
+  --chart-4: var(--burgundy-deep);
+  --chart-5: var(--taupe);
+
+  /* Shape: crisp, editorial corners */
+  --radius: 0.25rem;
+
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--burgundy);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--cream);
+  --sidebar-accent-foreground: var(--burgundy-deep);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--burgundy);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --container-content: var(--content-width);
+  --container-reading: var(--reading-width);
+
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-deep: var(--burgundy-deep);
+  --color-rose: var(--rose);
+  --color-champagne: var(--champagne);
+  --color-ink: var(--ink);
+  --color-taupe: var(--taupe);
+  --color-line: var(--line);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background-color: var(--rose);
+    color: var(--burgundy-deep);
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above section headings. */
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold tracking-[0.28em] uppercase text-burgundy;
+  }
+
+  /* Hairline divider in champagne, used sparingly between editorial blocks. */
+  .hairline {
+    @apply h-px w-full bg-champagne/60;
+  }
+}
