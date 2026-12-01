@@ -13,8 +13,9 @@ import {
 
 const navItems = [
   { label: 'Scripts', href: '#scripts' },
-  { label: 'About', href: '#about' },
+  { label: 'About ', href: '#about' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Expertise', href: '#expertise' },
 ]
 
 /** Sticky editorial header with the wordmark, section links, and a mobile sheet menu. */
@@ -44,12 +45,18 @@ export function SiteHeader() {
             </a>
           ))}
           <Button
-            asChild
-            size="sm"
-            className="rounded-none px-5 tracking-wide"
-          >
-            <a href="#contact">Get in touch</a>
-          </Button>
+  asChild
+  size="sm"
+  className="rounded-none px-5 tracking-wide"
+>
+  <a
+    href="https://wa.me/55074753"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Get in touch
+  </a>
+</Button>
         </nav>
 
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>

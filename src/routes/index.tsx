@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/site/Eyebrow";
+import { ExpertiseSection } from "@/components/site/ExpertiseSection";
 import { ScriptCard } from "@/components/site/ScriptCard";
 import { Section } from "@/components/site/Section";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -18,6 +19,7 @@ function Home() {
       <Hero />
       <ScriptsPreview />
       <About />
+      <ExpertiseSection />
       <Contact />
     </main>
   );
@@ -41,12 +43,14 @@ function Hero() {
       <div className="mx-auto grid w-full max-w-content items-center gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <Eyebrow>portfolio </Eyebrow>
-          <h1 className="mt-5 font-display text-[clamp(3.25rem,6.5vw,5.5rem)] leading-[0.94] font-light tracking-[-0.02em] text-ink">
-            Mouna
-            <br />
-            <em className="font-normal text-burgundy italic">Boussif</em>
-          </h1>
-          <div className="mt-6 max-w-[35rem] space-y-4 text-[1.0625rem] leading-[1.65] text-ink/80 md:text-[1.125rem]">
+       <h1 className="mt-5 whitespace-nowrap font-display text-[clamp(2.5rem,6.5vw,5.5rem)] leading-[0.94] font-light tracking-[-0.02em] text-ink">
+  Mouna{" "}
+  <em className="font-normal text-burgundy italic">Boussif</em>
+</h1>
+          <div
+  className="mt-6 max-w-[35rem] space-y-4 text-[1.0625rem] leading-[1.65] text-ink/80 md:text-[1.125rem]"
+  style={{ textAlign: "justify" }}
+>
             <p>
               I believe effective communication starts with understanding
               people. My background in translation, research, and content
@@ -114,11 +118,11 @@ function ScriptsPreview() {
         eyebrow="Scripts Library"
         title={
           <>
-            Every script,{" "}
-            <em className="text-burgundy italic">a page of its own</em>.
+            Ideas built to connect,{" "}
+            <em className="text-burgundy italic">Copy crafted to convert.</em>
           </>
         }
-        description="A growing library of scripts, each with a cover, its category, and a full reading page. Placeholder covers are shown below until the real scripts are added."
+        description="A collection of advertising scripts developed across different formats, audiences, and awareness levels. Each piece reflects a creative approach to audience insights, storytelling, and persuasive messaging."
       />
 
       <ul className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
@@ -151,12 +155,37 @@ function About() {
             
         </div>
         <div className="md:col-span-6 md:col-start-7">
-          <SectionHeading
-            eyebrow="About"
-            title="Mouna Boussif"
-            description="I'm a Creative Strategist & Copywriter with a background in translation, research, and content creation. I combine audience insights, creative thinking, and storytelling to develop compelling advertising concepts, persuasive copy, and marketing messages that connect with people and drive action."
-          />
-        </div>
+  <SectionHeading
+    eyebrow="About Me"
+    title="Mouna Boussif"
+  />
+
+  <div
+    className="mt-6 space-y-4 text-[1.0625rem] leading-[1.65] text-ink/80 md:text-[1.125rem]"
+    style={{ textAlign: "justify" }}
+  >
+    <p>
+      I'm a Creative Strategist & Copywriter with a background in translation,
+      research, and content creation.
+    </p>
+
+    <p>
+        My approach combines analytical thinking with creative execution I&nbsp;explore audience behavior, identify customer motivations, and transform insights
+      into compelling advertising concepts.
+    </p>
+
+    <p>
+      From developing campaign angles and messaging frameworks to writing UGC
+      scripts, video ads, and static copy, I enjoy building ideas that connect
+      with people and support business objectives.
+    </p>
+
+    <p>
+      I bring together research, psychology, storytelling, and direct-response
+      principles to create advertising that feels relevant, persuasive, and human.
+    </p>
+  </div>
+</div>
       </div>
     </Section>
   );
@@ -164,6 +193,7 @@ function About() {
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/mouna-boussif/";
 const WHATSAPP_URL = "https://wa.me/55074753";
+const CONTACT_EMAIL = "mooona.boussif@gmail.com";
 
 function Contact() {
   return (
@@ -180,6 +210,14 @@ function Contact() {
           }
           description="Enquiries and collaborations are welcome."
         />
+        <div className="mt-7">
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="inline-block font-display text-[1.4rem] tracking-[0.01em] text-burgundy underline decoration-champagne/80 underline-offset-8 transition-colors duration-200 hover:text-burgundy-deep hover:decoration-burgundy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background motion-reduce:transition-none sm:text-[1.7rem]"
+          >
+            {CONTACT_EMAIL}
+          </a>
+        </div>
         <SocialLinks linkedinUrl={LINKEDIN_URL} whatsappUrl={WHATSAPP_URL} />
       </div>
     </Section>
