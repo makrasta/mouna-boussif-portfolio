@@ -139,7 +139,7 @@ function About() {
         <div className="md:col-span-5">
           <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
           <img
-          src="/img/Mouna.png"
+          src="/img/Moon.jpeg"
           alt="Mouna Boussif"
     className="absolute inset-0 h-full w-full object-cover object-center"
   />
