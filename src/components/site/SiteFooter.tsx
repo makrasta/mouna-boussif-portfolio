@@ -21,7 +21,7 @@ export function SiteFooter() {
             Mouna Boussif
           </Link>
           <p className="text-[0.7rem] font-medium tracking-[0.3em] text-taupe uppercase">
-            Copywriter | Scriptwriter
+            Creative Strategist | Copywriter
           </p>
         </div>
 

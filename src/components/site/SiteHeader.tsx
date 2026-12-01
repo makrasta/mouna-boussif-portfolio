@@ -29,7 +29,7 @@ export function SiteHeader() {
             Mouna Boussif
           </span>
           <span className="mt-1.5 text-[0.6rem] font-medium tracking-[0.3em] text-taupe uppercase">
-            Copywriter | Scriptwriter
+            Creative Strategist | Copywriter
           </span>
         </Link>
 

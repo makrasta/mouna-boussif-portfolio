@@ -1,15 +1,16 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
-import { Eyebrow } from '@/components/site/Eyebrow'
-import { ScriptCover } from '@/components/site/ScriptCover'
-import { Section } from '@/components/site/Section'
-import { SectionHeading } from '@/components/site/SectionHeading'
-import { featuredScripts } from '@/data/scripts'
-import { cdnImage } from '@/lib/images'
+import { createFileRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { Eyebrow } from "@/components/site/Eyebrow";
+import { ScriptCard } from "@/components/site/ScriptCard";
+import { Section } from "@/components/site/Section";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { SocialLinks } from "@/components/site/SocialLinks";
+import { featuredScripts } from "@/data/scripts";
+import { cdnImage } from "@/lib/images";
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute("/")({
   component: Home,
-})
+});
 
 function Home() {
   return (
@@ -19,37 +20,54 @@ function Home() {
       <About />
       <Contact />
     </main>
-  )
+  );
 }
 
-const heroImage = '/img/hero-still-life.png'
+const heroImage = "/img/hero-still-life.png";
 // Frame ratio of the hero image (49:40). The source has a second photo on its right
 // third, so the crop is anchored left to keep only the still life.
-const heroRatio = 49 / 40
+const heroRatio = 49 / 40;
 
 function Hero() {
   const heroSrc = (width: number) =>
     cdnImage(heroImage, {
       width,
       height: Math.round(width / heroRatio),
-      position: 'left',
-    })
+      position: "left",
+    });
 
   return (
-    <section className="relative overflow-hidden px-5 pt-14 pb-20 sm:px-8 md:pt-20 md:pb-28">
-      <div className="mx-auto grid w-full max-w-content items-center gap-14 md:grid-cols-12 md:gap-10">
-        <div className="md:col-span-7 lg:col-span-6">
-          <Eyebrow>Copywriter &amp; Scriptwriter</Eyebrow>
-          <h1 className="mt-8 font-display text-[clamp(3.75rem,9.5vw,8rem)] leading-[0.9] font-light tracking-[-0.02em] text-ink">
+    <section className="relative scroll-mt-24 overflow-hidden px-5 pt-10 pb-16 sm:px-8 md:pt-14 md:pb-24">
+      <div className="mx-auto grid w-full max-w-content items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-6">
+          <Eyebrow>portfolio </Eyebrow>
+          <h1 className="mt-5 font-display text-[clamp(3.25rem,6.5vw,5.5rem)] leading-[0.94] font-light tracking-[-0.02em] text-ink">
             Mouna
             <br />
             <em className="font-normal text-burgundy italic">Boussif</em>
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/80 sm:text-xl">
-            Words written for the screen and the page, shaped by a clear voice
-            and built for the moment a story needs to be felt.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-6 max-w-[35rem] space-y-4 text-[1.0625rem] leading-[1.65] text-ink/80 md:text-[1.125rem]">
+            <p>
+              I believe effective communication starts with understanding
+              people. My background in translation, research, and content
+              creation has shaped the way I approach creative work: with
+              curiosity, attention to detail, and a genuine interest in what
+              makes people think, feel, and act.
+            </p>
+            <p>
+              I turn research, customer insights, and product knowledge into
+              clear creative strategies and persuasive advertising. My work
+              combines strategic thinking with hands-on copywriting.
+            </p>
+            <p>
+              I develop campaign angles, identify audience motivations, build
+              messaging frameworks, and write video scripts, UGC concepts, and
+              static ads. I enjoy working at the intersection of psychology,
+              storytelling, and marketing, where a strong idea becomes a message
+              people actually care about.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button
               asChild
               size="lg"
@@ -63,12 +81,12 @@ function Hero() {
               variant="outline"
               className="h-12 rounded-none border-burgundy/40 bg-transparent px-8 tracking-wide text-burgundy-deep hover:bg-cream"
             >
-              <a href="#about">About Mouna</a>
+              <a href="#about">About ME</a>
             </Button>
           </div>
         </div>
 
-        <figure className="relative md:col-span-5 md:col-start-8 lg:col-span-6 lg:col-start-7">
+        <figure className="relative mr-4 mb-4 max-w-2xl lg:col-span-6 lg:col-start-7 lg:mr-0 lg:mb-0 lg:max-w-none">
           <div
             aria-hidden="true"
             className="absolute inset-0 translate-x-4 translate-y-4 border border-champagne"
@@ -76,7 +94,7 @@ function Hero() {
           <img
             src={heroSrc(980)}
             srcSet={`${heroSrc(560)} 560w, ${heroSrc(820)} 820w, ${heroSrc(980)} 980w`}
-            sizes="(min-width: 768px) 40vw, 90vw"
+            sizes="(min-width: 1024px) 45vw, (min-width: 768px) 672px, 90vw"
             width={980}
             height={Math.round(980 / heroRatio)}
             alt="A fountain pen resting across an open notebook beside a brass inkwell and a dusty-rose silk ribbon"
@@ -86,7 +104,7 @@ function Hero() {
         </figure>
       </div>
     </section>
-  )
+  );
 }
 
 function ScriptsPreview() {
@@ -96,39 +114,22 @@ function ScriptsPreview() {
         eyebrow="Scripts Library"
         title={
           <>
-            Every script, <em className="text-burgundy italic">a page of its own</em>.
+            Every script,{" "}
+            <em className="text-burgundy italic">a page of its own</em>.
           </>
         }
         description="A growing library of scripts, each with a cover, its category, and a full reading page. Placeholder covers are shown below until the real scripts are added."
       />
 
-      <ul className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <ul className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
         {featuredScripts.map((script, index) => (
-          <li key={script.slug} className="group flex flex-col">
-            <ScriptCover
-              title={script.title}
-              category={script.category}
-              tone={script.tone}
-              coverImage={script.coverImage}
-              index={`No. ${String(index + 1).padStart(2, '0')}`}
-              className="group-hover:-translate-y-1 motion-reduce:group-hover:translate-y-0"
-            />
-            <div className="mt-6 space-y-3">
-              <p className="text-[0.68rem] font-semibold tracking-[0.26em] text-taupe uppercase">
-                {script.category}
-              </p>
-              <h3 className="font-display text-2xl leading-tight text-ink">
-                {script.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {script.description}
-              </p>
-            </div>
+          <li key={`${script.slug}-${index}`} className="h-full">
+            <ScriptCard script={script} index={index} />
           </li>
         ))}
       </ul>
     </Section>
-  )
+  );
 }
 
 function About() {
@@ -136,27 +137,33 @@ function About() {
     <Section id="about" className="bg-cream/60">
       <div className="grid items-center gap-14 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
-          <div className="relative flex aspect-[4/5] items-center justify-center bg-ivory">
-            <span
-              aria-hidden="true"
-              className="absolute inset-4 border border-champagne/70"
-            />
-            <span className="font-display text-7xl italic text-burgundy/80">
-              MB
-            </span>
-          </div>
+          <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
+          <img
+          src="/img/Mouna.png"
+          alt="Mouna Boussif"
+    className="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <span
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-4 z-10 border border-champagne/70"
+  />
+</div>
+            
         </div>
         <div className="md:col-span-6 md:col-start-7">
           <SectionHeading
             eyebrow="About"
             title="Mouna Boussif"
-            description="Biography to come. A short introduction, your approach to copywriting and scriptwriting, and the work that defines you will be placed here."
+            description="I'm a Creative Strategist & Copywriter with a background in translation, research, and content creation. I combine audience insights, creative thinking, and storytelling to develop compelling advertising concepts, persuasive copy, and marketing messages that connect with people and drive action."
           />
         </div>
       </div>
     </Section>
-  )
+  );
 }
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/mouna-boussif/";
+const WHATSAPP_URL = "https://wa.me/55074753";
 
 function Contact() {
   return (
@@ -167,12 +174,14 @@ function Contact() {
           eyebrow="Contact"
           title={
             <>
-              Let&rsquo;s write something <em className="text-burgundy italic">together</em>.
+              Let&rsquo;s write something{" "}
+              <em className="text-burgundy italic">together</em>.
             </>
           }
-          description="Enquiries and collaborations are welcome. Contact details will be added here."
+          description="Enquiries and collaborations are welcome."
         />
+        <SocialLinks linkedinUrl={LINKEDIN_URL} whatsappUrl={WHATSAPP_URL} />
       </div>
     </Section>
-  )
+  );
 }
