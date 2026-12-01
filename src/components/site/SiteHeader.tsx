@@ -14,8 +14,9 @@ import {
 const navItems = [
   { label: 'Scripts', href: '#scripts' },
   { label: 'About ', href: '#about' },
-  { label: 'Contact', href: '#contact' },
   { label: 'Expertise', href: '#expertise' },
+  { label: 'Contact', href: '#contact' },
+  
 ]
 
 /** Sticky editorial header with the wordmark, section links, and a mobile sheet menu. */
